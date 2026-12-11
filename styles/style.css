@@ -553,6 +553,13 @@ textarea {
   color: #e4e4ff;
 }
 
+body.route-page #hero,
+body.route-page #about,
+body.route-page #contact,
+body.route-page .site-footer {
+  display: none !important;
+}
+
 .nav-links a.active {
   color: #ffffff;
 }

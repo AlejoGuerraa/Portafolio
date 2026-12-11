@@ -141,13 +141,31 @@ function initNavLinks() {
   navLinks.forEach((link) => {
     link.addEventListener('click', (event) => {
       const sectionId = link.getAttribute('href')?.slice(1);
-      const section = sectionId ? document.getElementById(sectionId) : null;
-
-      if (section) {
-        event.preventDefault();
+      const getSection = () => sectionId ? document.getElementById(sectionId) : null;
+      const scrollToSection = (section) => {
         const headerHeight = document.querySelector('.site-header')?.offsetHeight ?? 0;
         const top = section.getBoundingClientRect().top + window.scrollY - headerHeight;
         window.scrollTo({ top, behavior: 'smooth' });
+      };
+      const section = getSection();
+
+      if (section) {
+        event.preventDefault();
+        scrollToSection(section);
+      } else if (sectionId) {
+        event.preventDefault();
+        window.location.hash = '/';
+
+        const scrollAfterHomeLoads = (attempt = 0) => {
+          const homeSection = getSection();
+          if (homeSection) {
+            scrollToSection(homeSection);
+          } else if (attempt < 10) {
+            window.requestAnimationFrame(() => scrollAfterHomeLoads(attempt + 1));
+          }
+        };
+
+        window.requestAnimationFrame(() => scrollAfterHomeLoads());
       }
 
       closeMobileNav();

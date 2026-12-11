@@ -13,6 +13,16 @@ export type Certification = {
 
 export const certifications: Certification[] = [
   {
+    slug: 'ia-first-streambe',
+    title: 'Streambe - IA First',
+    company: 'Streambe',
+    description:
+      'Desarrollo y aprendizaje de como utilizar la IA para programar, como funciona y como ser eficiente en su uso, aplicando técnicas de interacción eficiente, automatización y principios de IA responsable.',
+    duration: '80 horas',
+    technologies: ['Cursor', 'Claude', 'ChatGPT'],
+    image: assetUrl('assets/images/Certificados/Diploma Alejo Guerra - IA First Streambe.jpg'),
+  },
+  {
     slug: 'desarrollo-web-1',
     title: 'Desarrollo web 1',
     company: 'Ministerio de educación de Buenos Aires',
