@@ -1,41 +1,7 @@
 const menuToggle = document.getElementById('menu-toggle');
 const mobileNav = document.getElementById('mobile-nav');
 const navLinks = document.querySelectorAll('.nav-links a, .mobile-nav a');
-const techDots = document.querySelectorAll('.tech-dot');
-const techTooltip = document.getElementById('tech-tooltip');
-const projectButtons = document.querySelectorAll('[data-open]');
-const modalOverlay = document.getElementById('project-modal');
-const modalClose = document.getElementById('modal-close');
-const codeTyping = document.getElementById('code-typing');
 const canvas = document.getElementById('background-canvas');
-
-const sections = document.querySelectorAll('main section');
-
-const aboutText = `<section class="about-me">\n    <h2>Sobre mí</h2>\n    <p>\n        Hola, soy <span class="highlight">Alejo Guerra</span>.\n        Tengo 18 años y actualmente estudio Informática.\n    </p>\n    <ul>\n        <li>\n            Me gusta crear cosas, resolver problemas y entender cómo funcionan los sistemas.\n        </li>\n        <li>\n            Me interesa trabajar en proyectos que tengan una utilidad real\n            y que representen un desafío.\n        </li>\n        <li>\n            Me gusta perfeccionar todos los aspectos,\n            ya sean visuales o lógicos.\n        </li>\n        <li>\n            Actualmente sigo formándome como desarrollador,\n            buscando ganar experiencia, aprender de otras personas\n            y participar en proyectos cada vez más grandes e interesantes.\n        </li>\n    </ul>\n</section>`;
-
-const projectData = {
-  'project-1': {
-    title: 'NextRead',
-    description: 'Plataforma de lectura con analítica y diseño dark moderno.',
-    technologies: 'HTML, CSS, JavaScript',
-    duration: '3 semanas',
-    link: '#'
-  },
-  'project-2': {
-    title: 'TuBuffet',
-    description: 'Dashboard responsive para control de pedidos con estadísticas visuales.',
-    technologies: 'React, CSS, Node.js',
-    duration: '4 semanas',
-    link: '#'
-  },
-  'project-3': {
-    title: 'IPVision',
-    description: 'Aplicación de supervisión y datos para redes con experiencia visual clara.',
-    technologies: 'Java, SQL, UI',
-    duration: '5 semanas',
-    link: '#'
-  }
-};
 
 function toggleMobileNav() {
   mobileNav.classList.toggle('active');
@@ -52,8 +18,10 @@ function closeMobileNav() {
 
 function updateNavHighlight() {
   const scrollPosition = window.scrollY + window.innerHeight * 0.33;
+  const sections = document.querySelectorAll('main section');
+
   sections.forEach((section) => {
-    const top = section.offsetTop;
+    const top = section.getBoundingClientRect().top + window.scrollY;
     const bottom = top + section.offsetHeight;
     const id = section.id;
     const links = document.querySelectorAll(`.nav-links a[href="#${id}"], .mobile-nav a[href="#${id}"]`);
@@ -67,21 +35,6 @@ function updateNavHighlight() {
   });
 }
 
-function initSectionObserver() {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    },
-    { threshold: 0.15 }
-  );
-
-  document.querySelectorAll('.fade-in-up').forEach((element) => observer.observe(element));
-}
-
 function generateHighlightedCode() {
   const codeLines = document.getElementById('code-lines');
   
@@ -90,7 +43,7 @@ function generateHighlightedCode() {
     { indent: 1, html: '<span class=\"tag-bracket\">&lt;</span><span class=\"tag\">h2</span><span class=\"tag-bracket\">&gt;</span><span class=\"text-content\">Sobre mí</span><span class=\"tag-bracket\">&lt;/</span><span class=\"tag\">h2</span><span class=\"tag-bracket\">&gt;</span>' },
     { indent: 1, html: '<span class=\"tag-bracket\">&lt;</span><span class=\"tag\">p</span><span class=\"tag-bracket\">&gt;</span>' },
     { indent: 2, html: '<span class=\"text-content\">Hola, soy </span><span class=\"tag-bracket\">&lt;</span><span class=\"tag\">span</span> <span class=\"attr-name\">className</span><span class=\"tag-bracket\">=\"</span><span class=\"attr-value\">highlight</span><span class=\"tag-bracket\">\"&gt;</span><span class=\"highlight\">Alejo Guerra</span><span class=\"tag-bracket\">&lt;/</span><span class=\"tag\">span</span><span class=\"tag-bracket\">&gt;</span><span class=\"text-content\">.</span>' },
-    { indent: 2, html: '<span class=\"text-content\">Tengo 18 años y actualmente estudio Informática.</span>' },
+    { indent: 2, html: '<span class=\"text-content\">Tengo 18 años y actualmente estudio Ingeniería en Informática.</span>' },
     { indent: 1, html: '<span class=\"tag-bracket\">&lt;/</span><span class=\"tag\">p</span><span class=\"tag-bracket\">&gt;</span>' },
     { indent: 1, html: '<span class=\"tag-bracket\">&lt;</span><span class=\"tag\">ul</span><span class=\"tag-bracket\">&gt;</span>' },
     { indent: 2, html: '<span class=\"tag-bracket\">&lt;</span><span class=\"tag\">li</span><span class=\"tag-bracket\">&gt;</span><span class=\"text-content\">Me gusta crear cosas, resolver problemas y</span>' },
@@ -116,65 +69,6 @@ function typeAboutCode() {
   generateHighlightedCode();
 }
 
-function showTechTooltip(event) {
-  const dot = event.currentTarget;
-  const title = dot.dataset.title;
-  const level = dot.dataset.level;
-  const project = dot.dataset.project;
-  techTooltip.textContent = `${title} · Nivel ${level} · Usado en ${project}`;
-  techTooltip.hidden = false;
-  techTooltip.style.left = `${event.pageX + 16}px`;
-  techTooltip.style.top = `${event.pageY + 16}px`;
-}
-
-function updateTechTooltip(event) {
-  techTooltip.style.left = `${event.pageX + 16}px`;
-  techTooltip.style.top = `${event.pageY + 16}px`;
-}
-
-function hideTechTooltip() {
-  techTooltip.hidden = true;
-}
-
-function openProjectModal(projectKey) {
-  const modalTitle = document.getElementById('modal-title');
-  const modalDescription = document.querySelector('.modal-description');
-  const techText = document.querySelector('.modal-meta div:first-child');
-  const durationText = document.querySelector('.modal-meta div:last-child');
-  const project = projectData[projectKey];
-
-  if (project) {
-    modalTitle.textContent = project.title;
-    modalDescription.textContent = project.description;
-    techText.textContent = `Tecnologías: ${project.technologies}`;
-    durationText.textContent = `Duración: ${project.duration}`;
-    modalOverlay.classList.add('active');
-    modalOverlay.setAttribute('aria-hidden', 'false');
-  }
-}
-
-function closeModal() {
-  modalOverlay.classList.remove('active');
-  modalOverlay.setAttribute('aria-hidden', 'true');
-}
-
-function initProjectModals() {
-  projectButtons.forEach((button) => {
-    button.addEventListener('click', () => openProjectModal(button.dataset.open));
-  });
-
-  modalClose.addEventListener('click', closeModal);
-  modalOverlay.addEventListener('click', (event) => {
-    if (event.target === modalOverlay) {
-      closeModal();
-    }
-  });
-}
-
-function initContactForm() {
-  // No JS-based form submission: the contact form is handled by a plain HTML action to FormSubmit.
-}
-
 function initCanvasBackground() {
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
@@ -194,7 +88,6 @@ function initCanvasBackground() {
         x2: Math.random() * width,
         y2: Math.random() * height,
         baseAlpha: 0.08 + Math.random() * 0.15,
-        phase: Math.random() * Math.PI * 2
       });
     }
   };
@@ -214,7 +107,7 @@ function initCanvasBackground() {
     cursor = { x: event.clientX, y: event.clientY };
   });
 
-  const draw = (time) => {
+  const draw = () => {
     ctx.clearRect(0, 0, width, height);
     lines.forEach((line) => {
       const distance = Math.min(
@@ -246,7 +139,19 @@ function initCanvasBackground() {
 
 function initNavLinks() {
   navLinks.forEach((link) => {
-    link.addEventListener('click', closeMobileNav);
+    link.addEventListener('click', (event) => {
+      const sectionId = link.getAttribute('href')?.slice(1);
+      const section = sectionId ? document.getElementById(sectionId) : null;
+
+      if (section) {
+        event.preventDefault();
+        const headerHeight = document.querySelector('.site-header')?.offsetHeight ?? 0;
+        const top = section.getBoundingClientRect().top + window.scrollY - headerHeight;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+
+      closeMobileNav();
+    });
   });
 }
 
@@ -254,18 +159,9 @@ function init() {
   menuToggle?.addEventListener('click', toggleMobileNav);
   window.addEventListener('scroll', updateNavHighlight);
   updateNavHighlight();
-  initSectionObserver();
   typeAboutCode();
   initNavLinks();
-  initProjectModals();
-  initContactForm();
   initCanvasBackground();
-
-  techDots.forEach((dot) => {
-    dot.addEventListener('mouseenter', showTechTooltip);
-    dot.addEventListener('mousemove', updateTechTooltip);
-    dot.addEventListener('mouseleave', hideTechTooltip);
-  });
 }
 
 init();

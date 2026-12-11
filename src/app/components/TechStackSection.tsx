@@ -1,6 +1,7 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import SimpleTooltip from './SimpleTooltip'
+import CanvaIcon from './CanvaIcon'
 import {
   SiHtml5,
   SiCss,
@@ -17,7 +18,6 @@ import {
   SiSharp,
   SiUnity,
   SiGit,
-  SiCanva,
 } from 'react-icons/si'
 
 import './TechStackSection.css'
@@ -33,16 +33,12 @@ interface TechItem {
 
 interface TechGroup {
   title: string
-  description: string
-  accent: string
   items: TechItem[]
 }
 
 const techGroups: TechGroup[] = [
   {
     title: 'Backend',
-    description: '',
-    accent: '#7DD56C',
     items: [
       { slug: 'express', name: 'Express', level: '80%', project: 'NextRead', Icon: SiExpress, color: '#FFFFFF' },
       { slug: 'mysql', name: 'MySQL', level: '80%', project: 'TuBuffet', Icon: SiMysql, color: '#00758F' },
@@ -52,8 +48,6 @@ const techGroups: TechGroup[] = [
   },
   {
     title: 'Frontend',
-    description: '',
-    accent: '#69C7FF',
     items: [
       { slug: 'html', name: 'HTML', level: '85%', project: 'NextRead', Icon: SiHtml5, color: '#E34F26' },
       { slug: 'css', name: 'CSS', level: '60%', project: 'NextRead', Icon: SiCss, color: '#1572B6' },
@@ -63,8 +57,6 @@ const techGroups: TechGroup[] = [
   },
   {
     title: 'Lenguajes',
-    description: '',
-    accent: '#FFB86C',
     items: [
       { slug: 'c', name: 'C', level: '50%', project: 'No implementado', Icon: SiC, color: '#A8B9CC' },
       { slug: 'javascript', name: 'JavaScript', level: '75%', project: 'NextRead', Icon: SiJavascript, color: '#F7DF1E' },
@@ -101,7 +93,7 @@ const PowerPointIcon = ({ size = 24, color = '#D24726' }: { size?: number; color
 const otherTechnologies = [
   { name: 'Unity', Icon: SiUnity, color: '#FFFFFF' },
   { name: 'Git', Icon: SiGit, color: '#F05033' },
-  { name: 'Canva', Icon: SiCanva, color: '#00C4CC' },
+  { name: 'Canva', Icon: CanvaIcon, color: '#00C4CC' },
   { name: 'Word', Icon: WordIcon, color: '#2B579A' },
   { name: 'Excel', Icon: ExcelIcon, color: '#217346' },
   { name: 'PowerPoint', Icon: PowerPointIcon, color: '#D24726' },
@@ -125,7 +117,7 @@ function TechBadge({ item }: { item: TechItem }) {
         transition={{ duration: 0.2, ease: 'easeOut' }}
         aria-label={`${item.name} info`}
       >
-        <item.Icon size={40} color="currentColor" />
+        <item.Icon size={40} color={item.color} />
       </motion.button>
     </SimpleTooltip>
   )
@@ -137,18 +129,12 @@ export default function TechStackSection() {
         <div className="section-header">
           <h2 className="section-label" id="tech-section-title">Tech Stack</h2>
         </div>
-        <div className="tech-headline">
-          <div>
-            <p className="section-description"></p>
-          </div>
-        </div>
 
         <div className="tech-rows">
           {techGroups.map((group) => (
             <div key={group.title} className="tech-row">
               <div className="tech-label">
                 <h3>{group.title}</h3>
-                <p className="row-description">{group.description}</p>
               </div>
 
               <div className="tech-items">
@@ -169,7 +155,7 @@ export default function TechStackSection() {
               {otherTechnologies.map((tech) => (
                 <motion.div key={tech.name} className="other-mini" whileHover={{ y: -6, scale: 1.03 }} transition={{ duration: 0.2 }}>
                   <div className="other-mini-badge">
-                    <tech.Icon size={28} color="currentColor" />
+                    <tech.Icon size={28} color={tech.color} />
                   </div>
                   <span className="other-mini-label">{tech.name}</span>
                 </motion.div>

@@ -2,17 +2,18 @@ import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { certifications } from '../data/certifications'
+import { scrollToContent } from '../scrollToContent'
 import './Certifications.css'
 
 export default function CertificationsPage() {
   const navigate = useNavigate()
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    scrollToContent('.certifications-page-shell')
   }, [])
 
   return (
-    <motion.main
+    <motion.div
       className="certifications-page-shell"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
@@ -56,6 +57,6 @@ export default function CertificationsPage() {
           </motion.button>
         ))}
       </div>
-    </motion.main>
+    </motion.div>
   )
 }

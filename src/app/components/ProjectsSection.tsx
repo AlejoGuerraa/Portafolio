@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
 import { SiGithub } from 'react-icons/si'
 import { projects } from '../data/projects'
@@ -7,7 +6,7 @@ import './ProjectsSection.css'
 
 const featuredProjects = ['nextread', 'ipvision', 'tubuffet', 'knowbeat']
 
-export default function ProjectsSection() {
+export default function ProjectsSection({ id = 'projects' }: { id?: string }) {
   const navigate = useNavigate()
   const sortedProjects = [...projects].sort((a, b) => {
     const aFeatured = featuredProjects.includes(a.slug)
@@ -18,7 +17,7 @@ export default function ProjectsSection() {
   })
 
   return (
-      <section className="section projects-shell" id="projects" aria-labelledby="projects-heading">
+      <section className="section projects-shell" id={id} aria-labelledby="projects-heading">
       <div className="section-header">
         <h2 className="section-label" id="projects-heading">Mis proyectos</h2>
       </div>

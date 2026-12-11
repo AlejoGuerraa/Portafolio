@@ -27,6 +27,12 @@
   max-width: 780px;
 }
 
+.certifications-header > div,
+.certifications-header .section-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .certifications-view-all {
   display: inline-flex;
   align-items: center;
@@ -59,6 +65,17 @@
   gap: 1.4rem;
   min-width: 100%;
   animation: certifications-scroll 14s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .certifications-track {
+    animation: none;
+  }
+}
+
+.certifications-carousel:hover .certifications-track,
+.certifications-carousel:focus-within .certifications-track {
+  animation-play-state: paused;
 }
 
 @keyframes certifications-scroll {
@@ -414,7 +431,8 @@
   .certification-modal,
   .certifications-header,
   .certifications-page-header {
-    grid-template-columns: 1fr;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .certification-modal {

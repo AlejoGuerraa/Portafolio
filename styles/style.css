@@ -553,12 +553,6 @@ textarea {
   color: #e4e4ff;
 }
 
-body.hide-home-sections #hero,
-body.hide-home-sections #about,
-body.hide-home-sections #contact {
-  display: none !important;
-}
-
 .nav-links a.active {
   color: #ffffff;
 }
@@ -1001,70 +995,12 @@ body.hide-home-sections #contact {
   }
 }
 
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  backdrop-filter: blur(12px);
-  background: rgba(5, 5, 5, 0.76);
-  z-index: 50;
-  padding: 2rem;
-}
-
-.modal-overlay.active {
-  display: flex;
-}
-
-.modal-card {
-  width: min(940px, 100%);
-  border-radius: 28px;
-  background: rgba(10, 10, 11, 0.98);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: var(--shadow);
-  position: relative;
-}
-
-.modal-close {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  border: none;
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--text);
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  cursor: pointer;
-}
-
-.modal-content {
-  padding: 2.5rem;
-  display: grid;
-  gap: 1.25rem;
-}
-
-.modal-meta {
-  display: grid;
-  gap: 0.75rem;
-  font-size: 0.95rem;
-  color: var(--text-muted);
-}
-
-.modal-actions {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
 .tech-dot,
 .ghost-link,
 .project-card,
 .contact-copy,
 .contact-form,
-.cert-card,
-.modal-card {
+.cert-card {
   will-change: transform, opacity;
 }
 

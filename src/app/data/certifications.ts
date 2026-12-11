@@ -1,3 +1,5 @@
+import { assetUrl } from './assetUrl'
+
 export type Certification = {
   slug: string
   title: string
@@ -18,7 +20,7 @@ export const certifications: Certification[] = [
       'Fundamentos de HTML y CSS aplicados al desarrollo de una landing page estilo e-commerce con diseño visual.',
     duration: '40 horas',
     technologies: ['HTML', 'CSS'],
-    image: '/assets/images/Certificados/Diploma Alejo Guerra - Desarrollo web.jpg',
+    image: assetUrl('assets/images/Certificados/Diploma Alejo Guerra - Desarrollo web.jpg'),
   },
   {
     slug: 'desarrollo-web-2',
@@ -28,7 +30,7 @@ export const certifications: Certification[] = [
       'Implementación de una interfaz de e-commerce utilizando HTML, CSS y JavaScript, incorporando estructura semántica, estilos responsive y funcionalidades dinámicas del lado del cliente.',
     duration: '40 horas',
     technologies: ['HTML', 'CSS', 'JavaScript', 'Git', 'GitHub'],
-    image: '/assets/images/Certificados/Diploma Alejo Guerra - Desarrollo web 2.jpg',
+    image: assetUrl('assets/images/Certificados/Diploma Alejo Guerra - Desarrollo web 2.jpg'),
   },
   {
     slug: 'videojuegos-unity-3d',
@@ -38,7 +40,7 @@ export const certifications: Certification[] = [
       'Desarrollo de videojuegos básicos en Unity 3D utilizando C#, trabajando con scripting, físicas, prefabs, colisiones, cámaras, interfaces y construcción de escenas interactivas.',
     duration: '40 horas',
     technologies: ['Unity'],
-    image: '/assets/images/Certificados/Diploma Alejo Guerra - Unity 3D.jpg',
+    image: assetUrl('assets/images/Certificados/Diploma Alejo Guerra - Unity 3D.jpg'),
   },
   {
     slug: 'videojuegos-unity-2d',
@@ -48,7 +50,7 @@ export const certifications: Certification[] = [
       'Curso de desarrollo de videojuegos 2D con Unity y C#, enfocado en la creación de un clon de Flappy Bird utilizando físicas, GameObjects, scripts y sistemas básicos de juego.',
     duration: '24 horas',
     technologies: ['Unity'],
-    image: '/assets/images/Certificados/Diploma Alejo Guerra - Unity 2D.jpg',
+    image: assetUrl('assets/images/Certificados/Diploma Alejo Guerra - Unity 2D.jpg'),
   },
   {
     slug: 'ia-python',
@@ -58,7 +60,7 @@ export const certifications: Certification[] = [
       'Desarrollo de un chatbot de Inteligencia Artificial con Python, Streamlit y APIs de modelos de lenguaje, aplicando lógica de programación, gestión de memoria y diseño de interfaces interactivas.',
     duration: '40 horas',
     technologies: ['Python', 'Streamlit', 'Git', 'GitHub'],
-    image: '/assets/images/Certificados/Diploma Alejo Guerra - Python con IA.jpg',
+    image: assetUrl('assets/images/Certificados/Diploma Alejo Guerra - Python con IA.jpg'),
   },
   {
     slug: 'ux-ui',
@@ -68,7 +70,7 @@ export const certifications: Certification[] = [
       'Diseño de interfaces y experiencia de usuario con Figma y Canva, trabajando en prototipado, organización visual y diseño centrado en el usuario.',
     duration: '40 horas',
     technologies: ['Figma', 'Canva'],
-    image: '/assets/images/Certificados/Diploma Alejo Guerra - UX-UI.jpg',
+    image: assetUrl('assets/images/Certificados/Diploma Alejo Guerra - UX-UI.jpg'),
   },
   {
     slug: 'master-ai-gemini',
@@ -79,7 +81,7 @@ export const certifications: Certification[] = [
     duration: '2 horas',
     technologies: ['Gemini'],
     id: 'OA-2026-0408002454340',
-    image: '/assets/images/Certificados/Diploma Alejo Guerra - Gemini.jpg',
+    image: assetUrl('assets/images/Certificados/Diploma Alejo Guerra - Gemini.jpg'),
   },
   {
     slug: 'computacion-cuantica',
@@ -89,7 +91,7 @@ export const certifications: Certification[] = [
       'Certificación de participación en una charla sobre computación cuántica presentada por Oscar Mezzano, explorando fundamentos teóricos, potencial tecnológico y aplicaciones futuras de la computación cuántica.',
     duration: '2 horas',
     technologies: [],
-    image: '/assets/images/Certificados/Diploma Alejo Guerra - Computación Cuántica.jpg',
+    image: assetUrl('assets/images/Certificados/Diploma Alejo Guerra - Computación Cuántica.jpg'),
   },
   {
     slug: 'desarrollo-ia-agentes',
@@ -99,7 +101,7 @@ export const certifications: Certification[] = [
       'Certificación de participación en el curso de inteligencia artificial con agentes. Donde aprendí sobre como usar la IA para crear agentes inteligentes y su uso en la programación actual.',
     duration: '6 horas',
     technologies: ['Claude','ChatGPT','Cursor'],
-    image: '/assets/images/Certificados/Diploma Alejo Guerra - Desarrollo IA.jpg',
+    image: assetUrl('assets/images/Certificados/Diploma Alejo Guerra - Desarrollo IA.jpg'),
   },
   {
     slug: 'desafio-intec',
@@ -109,6 +111,6 @@ export const certifications: Certification[] = [
       'Certificación de participación en un desafio realizado en la expo "Empujar", donde se aplicaron conocimientos de Inteligencia Artificial para resolver problemas prácticos de la compañia',
     duration: '1 hora',
     technologies: [],
-    image: '/assets/images/Certificados/Diploma Alejo Guerra - Desafio intec.jpg',
+    image: assetUrl('assets/images/Certificados/Diploma Alejo Guerra - Desafio intec.jpg'),
   },
 ]

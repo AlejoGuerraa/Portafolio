@@ -376,7 +376,7 @@
 }
 
 @media (max-width: 520px) {
-  .project-grid {
+  .projects-grid {
     grid-template-columns: 1fr;
   }
 }

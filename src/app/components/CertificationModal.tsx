@@ -7,13 +7,13 @@ import {
   SiUnity,
   SiPython,
   SiFigma,
-  SiCanva,
   SiGit,
   SiGithub,
   SiStreamlit,
   SiGoogle,
 } from 'react-icons/si'
 import type { Certification } from '../data/certifications'
+import CanvaIcon from './CanvaIcon'
 
 const techIconMap: Record<string, ComponentType<{ size?: number; color?: string }>> = {
   HTML: SiHtml5,
@@ -22,7 +22,7 @@ const techIconMap: Record<string, ComponentType<{ size?: number; color?: string 
   Unity: SiUnity,
   Python: SiPython,
   Figma: SiFigma,
-  Canva: SiCanva,
+  Canva: CanvaIcon,
   Git: SiGit,
   GitHub: SiGithub,
   Streamlit: SiStreamlit,

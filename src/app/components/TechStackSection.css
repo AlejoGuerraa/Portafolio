@@ -6,46 +6,12 @@
   color: #F4F7FF;
 }
 
-.tech-headline {
-  display: flex;
-  gap: 1.5rem;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 2.2rem;
-}
-
-.section-subtitle {
-  color: #7CC7FF;
-  font-size: 0.8rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-}
-
-.tech-headline h2 {
-  margin: 0.55rem 0 0;
-  font-size: clamp(2.6rem, 4vw, 4.2rem);
-  line-height: 1.02;
-}
-
 .section-description {
   margin: 0;
   max-width: 560px;
   color: rgba(244, 247, 255, 0.72);
   font-size: 1rem;
   line-height: 1.75;
-}
-
-.section-tag {
-  margin-top: 0.4rem;
-  padding: 0.75rem 1rem;
-  border-radius: 999px;
-  background: rgba(124, 199, 255, 0.08);
-  color: #BEECFF;
-  font-size: 0.85rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  border: 1px solid rgba(124, 199, 255, 0.14);
-  white-space: nowrap;
 }
 
 .tech-rows {
@@ -70,12 +36,6 @@
   margin: 0 0 0.25rem 0;
   font-size: 1.05rem;
   color: rgba(244,247,255,0.92);
-}
-
-.row-description {
-  margin: 0;
-  color: rgba(244,247,255,0.62);
-  font-size: 0.9rem;
 }
 
 .tech-items {
@@ -235,14 +195,6 @@
     padding: 2rem 0 3rem;
   }
 
-  .tech-headline {
-    display: grid;
-  }
-
-  .section-tag {
-    width: fit-content;
-  }
-
   .tech-grid {
     grid-template-columns: 1fr;
   }
@@ -353,7 +305,13 @@
   }
 
   .tech-row {
+    display: grid;
     grid-template-columns: 1fr;
+  }
+
+  .tech-label {
+    width: auto;
+    min-width: 0;
   }
 
   .tech-visual {

@@ -18,6 +18,7 @@ import {
   SiExpress,
 } from 'react-icons/si'
 import { projects } from '../data/projects'
+import { scrollToContent } from '../scrollToContent'
 import './ProjectDetail.css'
 
 const techIconMap: Record<string, React.ComponentType<{ size?: number; color?: string }>> = {
@@ -53,7 +54,7 @@ export default function ProjectDetail() {
   }, [toast])
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    scrollToContent('.project-detail-shell')
   }, [])
 
   const project = projects.find((p) => p.slug === slug)
@@ -63,7 +64,7 @@ export default function ProjectDetail() {
 
   if (!project) {
     return (
-      <motion.main
+      <motion.div
         className="project-detail-shell"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -76,7 +77,7 @@ export default function ProjectDetail() {
             ← Volver al portfolio
           </button>
         </div>
-      </motion.main>
+      </motion.div>
     )
   }
 
@@ -99,7 +100,7 @@ export default function ProjectDetail() {
   }
 
   return (
-    <motion.main
+    <motion.div
       className="project-detail-shell"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
@@ -301,6 +302,6 @@ export default function ProjectDetail() {
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.main>
+    </motion.div>
   )
 }

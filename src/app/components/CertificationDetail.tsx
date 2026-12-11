@@ -9,7 +9,6 @@ import {
   SiUnity,
   SiPython,
   SiFigma,
-  SiCanva,
   SiGit,
   SiGithub,
   SiStreamlit,
@@ -17,6 +16,8 @@ import {
 } from 'react-icons/si'
 import type { Certification } from '../data/certifications'
 import { certifications } from '../data/certifications'
+import { scrollToContent } from '../scrollToContent'
+import CanvaIcon from './CanvaIcon'
 import './Certifications.css'
 
 const techIconMap: Record<string, ComponentType<{ size?: number; color?: string }>> = {
@@ -26,7 +27,7 @@ const techIconMap: Record<string, ComponentType<{ size?: number; color?: string 
   Unity: SiUnity,
   Python: SiPython,
   Figma: SiFigma,
-  Canva: SiCanva,
+  Canva: CanvaIcon,
   Git: SiGit,
   GitHub: SiGithub,
   Streamlit: SiStreamlit,
@@ -43,7 +44,7 @@ export default function CertificationDetail() {
   const certification = certifications.find((c) => c.slug === slug) || null
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    scrollToContent('.certification-detail-shell')
   }, [])
 
   if (!certification) {
@@ -71,7 +72,7 @@ export default function CertificationDetail() {
   const nextCert = currentCertIndex < allCerts.length - 1 ? allCerts[currentCertIndex + 1] : null
 
   return (
-    <motion.main
+    <motion.div
       className="certification-detail-shell"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
@@ -170,6 +171,6 @@ export default function CertificationDetail() {
           </div>
         </motion.div>
       </div>
-    </motion.main>
+    </motion.div>
   )
 }
